@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fresh Fox Enterprises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --charcoal: #141414;
+      --charcoal2: #1c1c1c;
+      --silver: #c0c0c0;
+      --silver-light: #e0e0e0;
+      --marble: #d4d4d4;
+      --accent: #b8a99a;
+      --white: #f5f5f5;
+      --text-muted: #888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── Marble texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(192,192,192,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(180,169,154,0.05) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(192,192,192,0.08);
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--silver-light);
+    }
+
+    .nav-cta {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--silver);
+      cursor: pointer;
+      border: 1px solid rgba(192,192,192,0.3);
+      padding: 8px 20px;
+      transition: all 0.3s ease;
+      background: transparent;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .nav-cta:hover {
+      background: rgba(192,192,192,0.1);
+      border-color: var(--silver);
+      color: var(--white);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+    }
+
+    .hero-logo {
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+      animation: logoReveal 1.2s ease forwards;
+      opacity: 0;
+      filter: drop-shadow(0 0 40px rgba(192,192,192,0.15));
+    }
+
+    @keyframes logoReveal {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--silver-light);
+      margin-top: 32px;
+      animation: fadeUp 1s 0.3s ease forwards;
+      opacity: 0;
+      line-height: 1;
+    }
+
+    .hero-subtitle {
+      font-size: 0.7rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 14px;
+      animation: fadeUp 1s 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--silver), transparent);
+      margin: 36px auto;
+      animation: fadeUp 1s 0.7s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-tagline {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      animation: fadeUp 1s 0.9s ease forwards;
+      opacity: 0;
+      max-width: 400px;
+      line-height: 2;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── DIVISIONS GRID ── */
+    .divisions {
+      position: relative;
+      z-index: 1;
+      padding: 80px 48px 120px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .divisions-label {
+      text-align: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 60px;
+    }
+
+    .divisions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+
+    @media (max-width: 640px) {
+      .divisions-grid { grid-template-columns: 1fr; }
+      nav { padding: 16px 24px; }
+      .divisions { padding: 60px 24px 80px; }
+    }
+
+    .division-card {
+      position: relative;
+      background: var(--charcoal);
+      padding: 48px 40px;
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      transition: background 0.4s ease;
+      border: 1px solid rgba(192,192,192,0.06);
+    }
+
+    .division-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(192,192,192,0.04) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .division-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: linear-gradient(90deg, var(--silver), var(--accent));
+      transition: width 0.5s ease;
+    }
+
+    .division-card:hover {
+      background: var(--charcoal2);
+    }
+    .division-card:hover::before { opacity: 1; }
+    .division-card:hover::after { width: 100%; }
+
+    .card-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.3em;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--silver-light);
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      transition: color 0.3s;
+    }
+
+    .division-card:hover .card-title {
+      color: var(--white);
+    }
+
+    .card-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+
+    .card-notify {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid rgba(192,192,192,0.15);
+      padding: 8px 16px;
+      transition: all 0.3s ease;
+    }
+
+    .division-card:hover .card-notify {
+      color: var(--silver);
+      border-color: rgba(192,192,192,0.4);
+    }
+
+    .card-notify-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ── SIGNUP SECTION ── */
+    .signup-section {
+      position: relative;
+      z-index: 1;
+      background: var(--charcoal);
+      border-top: 1px solid rgba(192,192,192,0.08);
+      border-bottom: 1px solid rgba(192,192,192,0.08);
+      padding: 100px 24px;
+      text-align: center;
+    }
+
+    .signup-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(192,192,192,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .signup-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .signup-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      color: var(--silver-light);
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+
+    .signup-desc {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      margin-bottom: 48px;
+      text-transform: uppercase;
+    }
+
+    .signup-form {
+      display: flex;
+      gap: 0;
+      max-width: 500px;
+      margin: 0 auto 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .signup-input {
+      flex: 1;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(192,192,192,0.2);
+      border-right: none;
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      padding: 16px 20px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .signup-input::placeholder { color: var(--text-muted); }
+    .signup-input:focus { border-color: rgba(192,192,192,0.5); }
+
+    .signup-btn {
+      background: var(--silver);
+      color: var(--black);
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 16px 28px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    .signup-btn:hover { background: var(--white); }
+
+    .signup-privacy {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* Success message */
+    .signup-success {
+      display: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--silver);
+      text-transform: uppercase;
+      padding: 20px;
+      border: 1px solid rgba(192,192,192,0.2);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 48px 24px;
+      border-top: 1px solid rgba(192,192,192,0.06);
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .footer-copy {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: rgba(136,136,136,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-brand">Fresh Fox Enterprises</span>
+    <button class="nav-cta" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Stay Informed</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="assets/logo.png" alt="Fresh Fox Enterprises" class="hero-logo" />
+    <h1 class="hero-title">Fresh Fox</h1>
+    <p class="hero-subtitle">Enterprises</p>
+    <div class="hero-line"></div>
+    <p class="hero-tagline">Innovation across products, studio, publications & services</p>
+  </section>
+
+  <!-- DIVISIONS -->
+  <section class="divisions">
+    <p class="divisions-label">Our Divisions</p>
+    <div class="divisions-grid">
+
+      <a href="products/index.html" class="division-card">
+        <p class="card-number">01</p>
+        <h2 class="card-title">Fresh Fox<br>Products</h2>
+        <p class="card-sub">Consumer Goods & Merchandise</p>
+        <span class="card-notify">
+          <span class="card-notify-dot"></span>
+          Sign up to be notified on launch
+        </span>
+      </a>
+
+      <a href="studio/index.html" class="division-card">
+        <p class="card-number">02</p>
+        <h2 class="card-title">Fresh Fox<br>Studio</h2>
+        <p class="card-sub">Creative & Production</p>
+        <span class="card-notify">
+          <span class="card-notify-dot"></span>
+          Sign up to be notified on launch
+        </span>
+      </a>
+
+      <a href="publications/index.html" class="division-card">
+        <p class="card-number">03</p>
+        <h2 class="card-title">Fresh Fox<br>Publications</h2>
+        <p class="card-sub">Media & Editorial</p>
+        <span class="card-notify">
+          <span class="card-notify-dot"></span>
+          Sign up to be notified on launch
+        </span>
+      </a>
+
+      <a href="services/index.html" class="division-card">
+        <p class="card-number">04</p>
+        <h2 class="card-title">Fresh Fox<br>Services</h2>
+        <p class="card-sub">Professional Services</p>
+        <span class="card-notify">
+          <span class="card-notify-dot"></span>
+          Sign up to be notified on launch
+        </span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- SIGNUP -->
+  <section class="signup-section" id="signup">
+    <p class="signup-eyebrow">Be First to Know</p>
+    <h2 class="signup-title">Stay Informed</h2>
+    <p class="signup-desc">Get launch updates across all Fresh Fox divisions</p>
+
+    <div id="signupFormWrap">
+      <div class="signup-form">
+        <input type="email" class="signup-input" id="emailInput" placeholder="Your email address" />
+        <button class="signup-btn" onclick="handleSignup()">Notify Me</button>
+      </div>
+      <p class="signup-privacy">No spam. Unsubscribe anytime.</p>
+    </div>
+
+    <div class="signup-success" id="signupSuccess">
+      ✦ &nbsp; You're on the list — we'll be in touch.
+    </div>
+  </section>
+
+  <footer>
+    <p class="footer-logo">Fresh Fox Enterprises</p>
+    <p class="footer-copy">© 2025 Fresh Fox Enterprises. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Simple signup with localStorage (stores up to ~50 emails before needing cleanup)
+    function handleSignup() {
+      const input = document.getElementById('emailInput');
+      const email = input.value.trim();
+
+      if (!email || !email.includes('@')) {
+        input.style.borderColor = 'rgba(255,80,80,0.5)';
+        setTimeout(() => input.style.borderColor = 'rgba(192,192,192,0.2)', 1500);
+        return;
+      }
+
+      // Store in localStorage
+      const signups = JSON.parse(localStorage.getItem('ffe_signups') || '[]');
+      if (!signups.includes(email)) {
+        signups.push({ email, date: new Date().toISOString(), source: 'main' });
+        localStorage.setItem('ffe_signups', JSON.stringify(signups));
+      }
+
+      document.getElementById('signupFormWrap').style.display = 'none';
+      document.getElementById('signupSuccess').style.display = 'block';
+    }
+
+    document.getElementById('emailInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') handleSignup();
+    });
+  </script>
+
+</body>
+</html>
